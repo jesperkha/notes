@@ -1,21 +1,36 @@
-# Notes
+<div align="center">
+<h3>Notes</h3>
+<p>Minimal self hosted single-login markdown notes app.</p>
+</div>
 
-Minimal self hosted single-login markdown notes app.
+<img src=".github/assets/screenshot.png">
 
-**Features:**
+<br>
+
+## Features
 
 - Markdown rendering
-- Vim mode
+- Vim editing
 - Keybinds for all features
 - Favorites and archiving
 - Ergonomic mobile UI
 
-<img src=".github/assets/screenshot.png">
+## Deploy
+
+```
+ghcr.io/jesperkha/notes:latest
+```
+
+Required environment variables:
+
+- `DATABASE_URL`: URL to postgres database
+- `PASSWORD`: App password
 
 ## Run locally
 
 ```sh
 # Generate env vars
+# https://github.com/echo-webkom/cenv
 cenv fix
 
 # Run database
@@ -29,14 +44,3 @@ pnpm dev
 # Optional seeding
 pnpm db:seed
 ```
-
-## Deploy
-
-```
-ghcr.io/jesperkha/notes:latest
-```
-
-Required environment variables:
-
-- `DATABASE_URL`: URL to postgres database
-- `PASSWORD`: App password

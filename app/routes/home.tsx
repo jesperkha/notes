@@ -14,6 +14,7 @@ import {
   Filter,
   LogOut,
   Pencil,
+  Plus,
   Search,
   Star,
   Trash2,
@@ -507,35 +508,6 @@ export default function Home() {
   return (
     <main className={`app-shell ${selectedNote ? "has-selected-note" : ""}`}>
       <section className="notes-panel">
-        <nav className="note-filter-toolbar" aria-label="Note filters">
-          <button
-            className={`note-filter-button ${filterMode === "all" ? "is-active" : ""}`}
-            aria-label="All notes"
-            title="All notes"
-            aria-pressed={filterMode === "all"}
-            onClick={() => selectFilter("all")}
-          >
-            <FileText size={18} />
-          </button>
-          <button
-            className={`note-filter-button starred-filter ${filterMode === "favorites" ? "is-active" : ""}`}
-            aria-label="Starred notes"
-            title="Starred notes"
-            aria-pressed={filterMode === "favorites"}
-            onClick={() => selectFilter("favorites")}
-          >
-            <Star size={18} fill={filterMode === "favorites" ? "currentColor" : "none"} />
-          </button>
-          <button
-            className={`note-filter-button ${filterMode === "archived" ? "is-active" : ""}`}
-            aria-label="Archived notes"
-            title="Archived notes"
-            aria-pressed={filterMode === "archived"}
-            onClick={() => selectFilter("archived")}
-          >
-            <Archive size={18} />
-          </button>
-        </nav>
         <div className="notes-panel-content">
           <div className="list-heading">
             <div className="list-heading-title">
@@ -603,6 +575,46 @@ export default function Home() {
               <Pencil size={14} strokeWidth={2} />
               <span>New</span>
             </button>
+          </div>
+          <div className="mobile-controls-island">
+            <button
+              className="mobile-island-button"
+              aria-label="New note"
+              title="New note"
+              onClick={createNote}
+              disabled={createFetcher.state !== "idle"}
+            >
+              <Plus size={20} />
+            </button>
+            <nav className="note-filter-toolbar" aria-label="Note filters">
+              <button
+                className={`note-filter-button ${filterMode === "all" ? "is-active" : ""}`}
+                aria-label="All notes"
+                title="All notes"
+                aria-pressed={filterMode === "all"}
+                onClick={() => selectFilter("all")}
+              >
+                <FileText size={18} />
+              </button>
+              <button
+                className={`note-filter-button starred-filter ${filterMode === "favorites" ? "is-active" : ""}`}
+                aria-label="Starred notes"
+                title="Starred notes"
+                aria-pressed={filterMode === "favorites"}
+                onClick={() => selectFilter("favorites")}
+              >
+                <Star size={18} fill={filterMode === "favorites" ? "currentColor" : "none"} />
+              </button>
+              <button
+                className={`note-filter-button ${filterMode === "archived" ? "is-active" : ""}`}
+                aria-label="Archived notes"
+                title="Archived notes"
+                aria-pressed={filterMode === "archived"}
+                onClick={() => selectFilter("archived")}
+              >
+                <Archive size={18} />
+              </button>
+            </nav>
           </div>
           <div className="list-toolbar">
             <span>{visibleNotes.length} notes</span>
