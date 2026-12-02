@@ -1181,6 +1181,14 @@ input:focus-visible {
     padding-bottom: 100px;
   }
 
+  .note-open {
+    padding-right: 12px;
+  }
+
+  .row-delete {
+    display: none;
+  }
+
   .search-field {
     height: 46px;
   }
