@@ -701,6 +701,7 @@ export default function Home() {
             className="note-workspace"
             onClick={(event) => {
               if (
+                !isEditing &&
                 window.matchMedia("(max-width: 720px)").matches &&
                 !(event.target instanceof Element && event.target.closest(".note-actions"))
               ) {
