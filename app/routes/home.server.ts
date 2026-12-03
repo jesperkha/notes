@@ -87,6 +87,16 @@ export async function action({ request }: ActionFunctionArgs) {
     return { intent, noteId: id };
   }
 
+  if (intent === "share" || intent === "unshare") {
+    const [updated] = await db
+      .update(notes)
+      .set({ public: intent === "share" })
+      .where(and(eq(notes.id, id), eq(notes.type, 0)))
+      .returning({ id: notes.id });
+    if (!updated) return data({ error: "Note not found." }, { status: 404 });
+    return { intent, noteId: id };
+  }
+
   if (intent === "archive" || intent === "unarchive") {
     const [updated] = await db
       .update(notes)

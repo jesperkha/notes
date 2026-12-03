@@ -1,0 +1,1 @@
+ALTER TABLE "notes" ADD COLUMN "public" boolean DEFAULT false NOT NULL;

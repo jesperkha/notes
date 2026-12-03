@@ -488,6 +488,18 @@ input:focus-visible {
   text-overflow: ellipsis;
 }
 
+.public-marker {
+  flex: none;
+  padding: 1px 5px;
+  border: 1px solid #46513f;
+  border-radius: 4px;
+  color: #b7c8aa;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 15px;
+  text-transform: uppercase;
+}
+
 .row-star {
   flex: none;
   width: 14px;
@@ -638,6 +650,10 @@ input:focus-visible {
 
 .note-toolbar-button.is-favorite {
   color: var(--star);
+}
+
+.note-toolbar-button.is-public {
+  color: #b7c8aa;
 }
 
 .note-toolbar-button.delete-note-button:hover {
@@ -1046,6 +1062,27 @@ input:focus-visible {
   color: #d1dcc9;
   box-shadow: 0 8px 26px #0006;
   font-size: 13px;
+}
+
+.shared-note-shell {
+  display: flex;
+  min-height: 100vh;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.shared-note-document {
+  width: min(760px, 100%);
+}
+
+.shared-note-document .markdown-content {
+  height: auto;
+  margin-top: 24px;
+  overflow: visible;
+}
+
+.shared-note-unavailable {
+  color: #a0a2a3;
 }
 
 @media (max-width: 1050px) {

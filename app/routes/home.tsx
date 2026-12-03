@@ -12,6 +12,9 @@ import {
   Eye,
   FileText,
   Filter,
+  Globe,
+  GlobeX,
+  Link,
   LogOut,
   Pencil,
   Plus,
@@ -43,6 +46,7 @@ type Note = {
   editedAt: string;
   favorite: boolean;
   archived: boolean;
+  public: boolean;
   type: number;
 };
 
@@ -140,6 +144,7 @@ export default function Home() {
   const favoriteFetcher = useFetcher<typeof action>();
   const archiveFetcher = useFetcher<typeof action>();
   const deleteFetcher = useFetcher<typeof action>();
+  const shareFetcher = useFetcher<typeof action>();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [searchHighlightId, setSearchHighlightId] = useState<string | null>(null);
@@ -244,6 +249,14 @@ export default function Home() {
     else if (result.intent === "delete") showToast("Note deleted");
   }, [deleteFetcher.data]);
 
+  useEffect(() => {
+    const result = shareFetcher.data;
+    if (!result) return;
+    if ("error" in result) showToast(result.error);
+    else if (result.intent === "share") showToast("Note is now public");
+    else if (result.intent === "unshare") showToast("Note is private");
+  }, [shareFetcher.data]);
+
   const visibleNotes = useMemo(() => {
     const query = search.trim();
     return notes
@@ -330,6 +343,24 @@ export default function Home() {
 
   function toggleFavorite(noteId: string) {
     favoriteFetcher.submit({ intent: "favorite", id: noteId }, { method: "post" });
+  }
+
+  function toggleSharing(note: Note) {
+    shareFetcher.submit(
+      { intent: note.public ? "unshare" : "share", id: note.id },
+      { method: "post" },
+    );
+  }
+
+  async function copyShareLink(note: Note) {
+    try {
+      await navigator.clipboard.writeText(
+        new URL(`/shared/${note.id}`, window.location.origin).href,
+      );
+      showToast("Share link copied");
+    } catch {
+      showToast("Could not copy share link");
+    }
   }
 
   function toggleArchive(note: Note) {
@@ -675,6 +706,16 @@ export default function Home() {
                     <span className="note-title">
                       <span>{note.title}</span>
                       {note.favorite && <Star className="row-star" size={12} fill="currentColor" />}
+                      {note.public && (
+                        <span
+                          className="public-marker"
+                          role="img"
+                          aria-label="Public note"
+                          title="Public note"
+                        >
+                          <Globe size={12} aria-hidden="true" />
+                        </span>
+                      )}
                     </span>
                     <span className="note-meta">
                       <span className="note-snippet">
@@ -741,6 +782,27 @@ export default function Home() {
                   onClick={() => toggleFavorite(selectedNote.id)}
                 >
                   <Star size={17} fill={selectedNote.favorite ? "currentColor" : "none"} />
+                </button>
+              )}
+              <button
+                className={`note-toolbar-button share-toggle-button ${selectedNote.public ? "is-public" : ""}`}
+                aria-label={selectedNote.public ? "Make note private" : "Share note publicly"}
+                title={selectedNote.public ? "Make note private" : "Share note publicly"}
+                aria-pressed={selectedNote.public}
+                disabled={isEditing || shareFetcher.state !== "idle"}
+                onClick={() => toggleSharing(selectedNote)}
+              >
+                {selectedNote.public ? <GlobeX size={16} /> : <Globe size={16} />}
+              </button>
+              {selectedNote.public && (
+                <button
+                  className="note-toolbar-button copy-share-button"
+                  aria-label="Copy public link"
+                  title="Copy public link"
+                  disabled={isEditing}
+                  onClick={() => void copyShareLink(selectedNote)}
+                >
+                  <Link size={16} />
                 </button>
               )}
               <button

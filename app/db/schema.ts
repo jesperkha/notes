@@ -8,6 +8,7 @@ export const notes = pgTable("notes", {
   editedAt: timestamp("edited_at", { withTimezone: true }).notNull().defaultNow(),
   favorite: boolean("favorite").notNull().default(false),
   archived: boolean("archived").notNull().default(false),
+  public: boolean("public").notNull().default(false),
   type: integer("type").notNull().default(0),
 });
 

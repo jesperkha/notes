@@ -12,6 +12,7 @@
 - Markdown rendering
 - Vim editing
 - Keybinds for all features
+- Read-only note sharing
 - Favorites and archiving
 - Ergonomic mobile UI
 

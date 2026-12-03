@@ -8,6 +8,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node app/db/migrate.mjs",
     "db:seed": "tsx app/db/seed.ts",
+    "test": "tsx --test app/routes/shared-note.test.ts",
     "lint": "oxlint",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
