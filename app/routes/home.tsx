@@ -137,7 +137,6 @@ function LoginPage({ error }: { error?: string }) {
 
 export default function Home() {
   const { notes: loadedNotes } = useLoaderData<typeof loader>();
-  const notes = loadedNotes ?? [];
   const actionData = useActionData<typeof action>();
   const createFetcher = useFetcher<typeof action>();
   const saveFetcher = useFetcher<typeof action>();
@@ -163,6 +162,27 @@ export default function Home() {
   const filterSelectionRef = useRef<FilterMode | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
   const loginError = actionData && "error" in actionData ? actionData.error : undefined;
+
+  const notes = useMemo(() => {
+    const formData = saveFetcher.formData;
+    if (saveFetcher.state === "idle" || !formData || formData.get("intent") !== "save") {
+      return loadedNotes ?? [];
+    }
+
+    const id = formData.get("id");
+    if (typeof id !== "string") return loadedNotes ?? [];
+
+    const submittedTitle = formData.get("title");
+    const submittedContent = formData.get("content");
+    const title =
+      typeof submittedTitle === "string" ? submittedTitle.trim() || "Untitled note" : "";
+    const content = typeof submittedContent === "string" ? submittedContent : "";
+    const editedAt = new Date().toISOString();
+
+    return (loadedNotes ?? []).map((note) =>
+      note.id === id ? { ...note, title, content, editedAt } : note,
+    );
+  }, [loadedNotes, saveFetcher.formData, saveFetcher.state]);
 
   const selectedNote = notes.find((note) => note.id === selectedId) ?? null;
   const deleteTarget = notes.find((note) => note.id === deleteTargetId) ?? null;
