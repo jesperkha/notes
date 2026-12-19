@@ -38,6 +38,13 @@ const sampleNotes = [
       "## House recipe\n\n- Coffee: **18 g**, medium-fine\n- Water: **300 g** at 94°C\n- Bloom: 45 g for 35 seconds",
     favorite: true,
   },
+  {
+    id: "sample-brew-guide",
+    title: "Brew guide — V60",
+    content:
+      "A quick reference for the morning brew.\n\n| Step | Amount | Notes |\n| --- | --- | --- |\n| Coffee | 18 g | Medium-fine grind |\n| Water | 300 g | 94°C |\n| Bloom | 45 g | 35 seconds |",
+    favorite: false,
+  },
 ] as const;
 
 try {

@@ -778,6 +778,39 @@ input:focus-visible {
   margin: 0 0 16px;
 }
 
+.markdown-content table {
+  width: 100%;
+  margin: 16px 0 20px;
+  border: 1px solid #3a3b3d;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.markdown-content th,
+.markdown-content td {
+  padding: 9px 14px;
+  border-right: 1px solid #3a3b3d;
+  border-bottom: 1px solid #3a3b3d;
+  text-align: left;
+}
+
+.markdown-content th {
+  background: #1c1d1f;
+  color: #e0e1de;
+  font-weight: 500;
+}
+
+.markdown-content tr:last-child td {
+  border-bottom: 0;
+}
+
+.markdown-content th:last-child,
+.markdown-content td:last-child {
+  border-right: 0;
+}
+
 .markdown-content ul,
 .markdown-content ol {
   margin: 10px 0 17px;
